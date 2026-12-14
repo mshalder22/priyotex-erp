@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f2a5c"><title>PriyoTex ERP</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+:root{--in:#1f2a5c;--in2:#2f3f8f;--au:#d9a21b;--bg:#f2f3f8;--tx:#1b1f3b;--mut:#667085;--ln:#e3e6f0;--bad:#d92d20}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{font:15px/1.5 "Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+h2{font-size:20px;margin-bottom:12px}h3{font-size:16px;margin-bottom:8px}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:3px}
+input,select{width:100%;padding:9px 10px;border:1px solid #cbd2e4;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:var(--tx)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--in2);outline-offset:1px}
+button{padding:9px 15px;border:0;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;background:var(--in2);color:#fff}
+button.g{background:#e3e7fb;color:var(--in)}button.bad{background:#fee4e2;color:var(--bad)}button.w{background:#1fa855}button.sm{padding:4px 9px;font-size:13px}
+#login{min-height:100vh;display:grid;place-items:center;background:var(--in);padding:16px}
+#login form{background:#fff;border-radius:14px;padding:28px;width:100%;max-width:380px;border-top:5px solid var(--au);display:grid;gap:12px}
+#login h1{font-size:28px;color:var(--in)}#lerr{color:var(--bad);font-size:14px;min-height:20px}
+nav{position:fixed;inset:0 auto 0 0;width:218px;background:var(--in);padding:18px 10px;display:flex;flex-direction:column;gap:2px;z-index:5}
+nav h1{color:var(--au);font-size:21px;padding:0 12px 16px}
+nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:#c5cbee;cursor:pointer}
+nav a.on{background:var(--au);color:var(--in);font-weight:600}nav a:not(.on):hover{background:rgba(255,255,255,.1)}
+nav .me{margin-top:auto;color:#aab2e0;font-size:13px;padding:10px 12px}
+main{margin-left:218px;padding:22px;max-width:1120px}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 5px rgba(31,42,92,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.full{grid-column:1/-1}
+.it{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;align-items:end;padding:10px;border:1px solid var(--ln);border-radius:10px;margin-bottom:8px;background:#fafbff}.w2{grid-column:span 2}
+.amt{font-weight:600;text-align:right;align-self:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.stats>div{padding:2px 16px;border-left:1px solid var(--ln)}.stats>div:first-child{border:0;padding-left:0}.stats b{display:block;font-size:25px}.stats span{color:var(--mut);font-size:13px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:8px;text-align:left;border-bottom:1px solid var(--ln);font-size:14px;white-space:nowrap}th{background:#f6f7fc;color:var(--mut);font-weight:600}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pill{padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600;background:#e3e7fb;color:var(--in2)}.pill.rn{background:#fee4e2;color:var(--bad)}.low{color:var(--bad);font-weight:700}
+.th{width:38px;height:38px;object-fit:cover;border-radius:6px;vertical-align:middle}.mut{color:var(--mut)}
+.tot{margin-top:12px;margin-left:auto;max-width:340px}.tot div{display:flex;justify-content:space-between;padding:3px 0}.tot .gt{font-size:19px;font-weight:700;border-top:2px solid var(--au);margin-top:4px;padding-top:6px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--in);color:#fff;padding:10px 18px;border-radius:10px;z-index:50}#toast.e{background:var(--bad)}
+#busy{position:fixed;inset:0;background:rgba(15,20,50,.55);z-index:40;display:grid;place-items:center;color:#fff;font-weight:600}
+#modal{position:fixed;inset:0;background:rgba(15,20,50,.65);z-index:30;overflow:auto;padding:10px}
+#mbar{max-width:800px;margin:0 auto 8px;display:flex;gap:8px;flex-wrap:wrap}#mb{background:#fff;max-width:800px;margin:0 auto;padding:6px}
+.inv{font:11px Arial,sans-serif;color:#000;background:#fff;padding:4px}.inv h2{font-size:18px;margin:0}.inv .bx{border:1.5px solid #000;padding:10px}
+.inv .t{width:100%;border-collapse:collapse}.inv .t td,.inv .t th{border:1px solid #000;padding:4px 5px;font-size:11px;white-space:normal;text-align:left}.inv .t th{background:#f2f2f2;text-align:center}
+.inv .c{text-align:center!important}.inv .rr{text-align:right!important}.inv .hl td{background:#eceff7;font-weight:bold}.inv .red{color:#dc2626}
+.inv .hd{display:flex;border-bottom:1.5px solid #000;padding-bottom:6px}.inv .hd .l{flex:1;text-align:center}.inv .hd .r{border-left:1.5px solid #000;padding-left:8px;width:34%}
+.inv .sm td{border:0;border-bottom:1px solid #ccc;padding:2px 5px;white-space:normal;font-size:11px}.inv .sec{padding:7px 0;border-bottom:1.5px solid #000;line-height:1.5}
+.inv .ph{float:right;width:110px;height:140px;border:1px solid #666;margin-left:10px;object-fit:cover}
+@media(max-width:860px){nav{inset:auto 0 0 0;width:auto;flex-direction:row;padding:4px;overflow-x:auto;gap:0}nav h1,nav .me{display:none}nav a{flex-direction:column;gap:0;font-size:11px;min-width:64px;padding:6px 4px;align-items:center;text-align:center;flex:1}nav a b{font-size:19px;line-height:1.2}main{margin:0;padding:12px 10px 86px}#toast{bottom:84px}}
+@media print{body>*:not(#modal){display:none!important}#modal{position:static!important;background:none!important;padding:0!important;overflow:visible}#mbar{display:none!important}@page{size:A4;margin:5mm}}
+</style></head><body>
+<div id="login" hidden><form id="lf"><h1>PriyoTex</h1><p class="mut">শান্তিপুর · বিল, স্টক ও কস্টিং</p><div><label>ইমেইল / আইডি</label><input id="le" type="email" required autocomplete="username"></div><div><label>পাসওয়ার্ড</label><input id="lp" type="password" required autocomplete="current-password"></div><div id="lerr"></div><button>লগইন</button></form></div>
+<div id="app" hidden><nav id="nav"></nav><main id="main"></main></div>
+<div id="modal" hidden><div id="mbar"><button class="w" data-a="mshare">PDF শেয়ার</button><button data-a="mprint">প্রিন্ট</button><button class="g" data-a="mclose">বন্ধ</button></div><div id="mb"></div></div>
+<div id="busy" hidden>⏳ অপেক্ষা করুন...</div><div id="toast" hidden></div>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,createUserWithEmailAndPassword}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,setDoc,getDoc,deleteDoc,runTransaction}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const CFG={
+  apiKey: "AIzaSyDSMIn-Z-h4q0UpT2ENikQ2t7G-BC2zyog",
+  authDomain: "priyotex-erp.firebaseapp.com",
+  projectId: "priyotex-erp",
+  storageBucket: "priyotex-erp.firebasestorage.app",
+  messagingSenderId: "486087995403",
+  appId: "1:486087995403:web:d58b21bde46876fcb1970e",
+  measurementId: "G-1ZP8CHQL17"
+};
+
+const app=initializeApp(CFG),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),ml=s=>esc(s).replace(/
+/g,'<br>');
+const inr=n=>(+n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const fd=s=>s?s.split('-').reverse().join('.'):'';
+const slug=s=>s.trim().toUpperCase().replace(/[\/\s.#?\[\]]+/g,'-'),sk=(c,o)=>slug(c)+'_'+slug(o||'NA');
+const S={me:null,stock:{},customers:{},bills:{},costings:{},users:{},co:{}};let cur='dash',stockImg='',costImg='',listening=false;
+const toast=(m,e)=>{const t=$('toast');t.textContent=m;t.className=e?'e':'';t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3200)};
+const busy=x=>$('busy').hidden=!x,adm=()=>S.me?.role=='admin',q=()=>($('q')?.value||'').toLowerCase();
+const shrink=(f,max=700)=>new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.72))};i.src=URL.createObjectURL(f)});
+function words(n){const a="One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen".split(' '),t=",,Twenty,Thirty,Forty,Fifty,Sixty,Seventy,Eighty,Ninety".split(','),w=x=>x<20?(a[x-1]||''):t[x/10|0]+(x%10?' '+a[x%10-1]:'');const s=[];for(const[v,l]of[[1e7,'Crore'],[1e5,'Lakh'],[1e3,'Thousand'],[100,'Hundred']]){const k=Math.floor(n/v);if(k){s.push(words(k)+' '+l);n%=v}}if(n)s.push((s.length?'and ':'')+w(n));return s.join(' ')}
+
+/* ---------- PDF / modal ---------- */
+async function mkpdf(html,name){const h=document.createElement('div');h.style.cssText='position:fixed;left:-9999px;top:0;width:794px;background:#fff';h.innerHTML=html;document.body.appendChild(h);try{const b=await html2pdf().set({margin:[4,5,4,5],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4'}}).from(h).output('blob');return new File([b],name+'.pdf',{type:'application/pdf'})}finally{h.remove()}}
+async function share(html,name){busy(1);try{const f=await mkpdf(html,name);busy(0);if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],title:name});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();toast('PDF ডাউনলোড হয়েছে')}}catch(e){busy(0);if(e.name!='AbortError')toast(e.message,1)}}
+const showDoc=(h,n)=>{$('mb').innerHTML=h;$('modal').dataset.n=n;$('modal').hidden=false;$('modal').scrollTop=0};
+
+/* ---------- Invoice ---------- */
+const billHtml=b=>{const c=S.co||{},R=b.type=='RETURN',rows=b.items.map((i,n)=>`<tr><td class="c">${n+1}</td><td>${esc(i.desc)}</td><td class="c">${esc(i.hsn)}</td><td class="c">${esc(i.color)}</td><td class="c">${i.pcs}</td><td class="rr">${inr(i.rate)}</td><td class="rr">${inr(i.pcs*i.rate)}</td></tr>`).join('');
+return`<div class="inv"><div class="bx"><div class="hd"><div class="l"><h2>${esc(c.name)}</h2><div style="margin-top:3px">${ml(c.addr)}<br><b>GSTIN NO: ${esc(c.gstin)}</b></div></div><div class="r"><b class="${R?'red':''}" style="font-size:12px">${R?'RETURN INVOICE / CREDIT NOTE':'PROFORMA INVOICE'}</b><div style="margin-top:8px;line-height:1.7"><b>NO – </b>${esc(b.no)}<br><b>DATE – </b>${fd(b.dt)}</div></div></div>
+<div class="sec"><u><b>Details of Receiver (Billed to)</b></u><br><b style="font-size:12px">${esc(b.name)}</b><br>${esc(b.addr)}${b.phone?'<br><b>Contact No. : </b>'+esc(b.phone):''}<br><b>Place of Supply : </b>${esc(b.pos)}<br><b>GSTIN No. : </b>${esc(b.gstin)}${R&&b.reason?'<br><b>Return Reason : </b>'+esc(b.reason):''}</div>
+<table class="t" style="margin-top:8px"><tr><th>SL.</th><th>Description of Goods</th><th>HSN</th><th>Color</th><th>Pcs</th><th>Rate</th><th>Amount</th></tr>${rows}</table>
+<table style="width:100%;border-top:1.5px solid #000;margin-top:6px"><tr><td style="width:50%;border:0;border-right:1.5px solid #000;vertical-align:top;white-space:normal;font-size:11px"><b>Bank Details :</b><br>${ml(c.bank)}${b.mode?'<br><br><b>Payment Mode: </b>'+esc(b.mode):''}</td><td style="border:0;padding:0;vertical-align:top"><table class="sm rr" style="width:100%">
+<tr><td><b>Total Quantity (Pcs):</b></td><td><b>${b.pcs} Pcs</b></td></tr><tr><td><b>Total Assessable Value Rs.</b></td><td>${inr(b.sub)}</td></tr><tr><td>Freight &amp; Insurance.</td><td>${inr(b.fr)}</td></tr><tr><td><b>${b.taxRate>0?'IGST '+b.taxRate+'%':'NIL'}</b></td><td>${inr(b.tax)}</td></tr><tr style="background:#f2f2f2;font-weight:bold"><td>Grand total Rs.</td><td>Rs. ${inr(b.grand)}</td></tr>${b.paid>0?`<tr><td><b>Paid Amount:</b></td><td>Rs. ${inr(b.paid)}</td></tr><tr style="background:#fffebc;font-weight:bold"><td>Balance Due:</td><td>Rs. ${inr(b.bal)}</td></tr>`:''}</table></td></tr></table>
+<div style="border-top:1.5px solid #000;border-bottom:1.5px solid #000;padding:6px;font-weight:bold">Rs.(In Word) : ${words(b.grand)} Only.</div>
+<div style="margin-top:8px;font-size:10px;line-height:1.4"><b>For any query:</b><br>${ml(c.contact)}</div>
+<table style="width:100%;margin-top:14px"><tr><td style="border:0"><b>Prepared By</b></td><td style="border:0"><b>Checked By</b></td><td style="border:0;text-align:right"><b>${esc(c.name)}</b><br><br><br><b>Authorised signatory</b></td></tr></table>
+<div style="text-align:center;font-weight:bold;font-size:12px;margin-top:12px">--- Thank You! Visit Again ---</div></div></div>`};
+
+/* ---------- Costing ---------- */
+const CF=[['date','তারিখ','text'],['weaver','তাঁতির নাম','text'],['address','ঠিকানা','text'],['design','ডিজাইন নং','text'],['fabric','কাপড়ের বিবরণ','text',1],['length','দৈর্ঘ্য (মিটার)'],['width','প্রস্থ (মিটার)'],['weight','শাড়ির ওজন (গ্রাম)'],['warp_ppi','টানা PPI'],['weft_ppi','পড়েন PPI'],['warp_gm','টানা সুতো (গ্রাম)'],['warp_rate','টানার দর (₹/কেজি)'],['weft_gm','পড়েন সুতো (গ্রাম)'],['weft_rate','পড়েনের দর (₹/কেজি)'],['selv_txt','পাড়ের সুতো বিবরণ','text'],['selv_prc','পাড়ের সুতোর দাম (₹)'],['extra_txt','অতিরিক্ত সুতো বিবরণ','text'],['extra_prc','অতিরিক্ত সুতোর দাম (₹)'],['dye_rate','রং রেট (₹/কেজি)'],['sizing','Sizing ও অন্যান্য (₹)'],['preloom','Pre-loom (₹)'],['wage','Weaver's wages (₹)'],['design_cost','Design cost (₹)'],['postloom','Post-loom (₹)'],['yarn_w','Yarn wastage %'],['fabric_w','Fabric wastage %'],['profit','Profit %']];
+const CD0=()=>({date:fd(today()),weaver:'Priyotex',address:'Santipur, Nadia',yarn_w:7,fabric_w:8,profit:15});
+function cc(d){const n=k=>+d[k]||0,wc=n('warp_rate')/1000*n('warp_gm'),fc=n('weft_rate')/1000*n('weft_gm'),dc=n('dye_rate')/1000*n('weight'),sub=wc+fc+n('selv_prc')+n('extra_prc')+dc+n('sizing'),tot=sub+n('preloom')+n('wage')+n('design_cost')+n('postloom'),yw=sub*n('yarn_w')/100,fw=tot*n('fabric_w')/100,net=tot+yw+fw,pf=net*n('profit')/100;
+return{final:Math.round(net+pf),rows:[[`Price of warp yarn (${n('warp_rate')} per kg * ${n('warp_gm')} gm)`,wc],[`Price of weft yarn (${n('weft_rate')} per kg * ${n('weft_gm')} gm)`,fc],[`Price of selvedge yarn (${esc(d.selv_txt)})`,n('selv_prc')],[`Price of Extra warp and weft yarn (${esc(d.extra_txt)})`,n('extra_prc')],[`Cost of yarn Dyeing (${n('dye_rate')} per kg * ${n('weight')} gm)`,dc],['Cost of warp yarn Sizing and other cost',n('sizing')],['Sub Total',sub,1],['Pre-Loom Cost (yarn winding)',n('preloom')],["Weaver's wages",n('wage')],['Cost of Design',n('design_cost')],['Post-loom Cost and other cost (washing, calendaring, tagging)',n('postloom')],['Total',tot,1],[`Yarn wastage ${n('yarn_w')}% (on Sub Total)`,yw],[`Fabric wastage ${n('fabric_w')}%`,fw],[`Profit / Margin (${n('profit')}%)`,pf]]}}
+const costHtml=d=>{const{rows,final}=cc(d);let n=0;const tr=rows.filter(r=>r[2]||r[1]).map(r=>r[2]?`<tr class="hl"><td class="c">-</td><td class="rr">${r[0]} =</td><td class="c">${inr(r[1])}</td></tr>`:`<tr><td class="c">${++n}</td><td>${r[0]}</td><td class="c">${inr(r[1])}</td></tr>`).join('');
+const sp=[['Length',d.length,'Meter'],['Width',d.width,'Meter'],['Fabric Weight',d.weight,'Gram'],['Threads per inch in the warp (Length)',d.warp_ppi,''],['Threads per inch in the weft (Width)',d.weft_ppi,''],['Warp yarn quantity used',d.warp_gm,'gm.'],['Weft yarn quantity used',d.weft_gm,'gm.'],['Price of used warp yarn per kilogram',d.warp_rate,''],['Price of used weft yarn per kilogram',d.weft_rate,''],['Border yarn and its price',d.selv_txt,''],['Other additional yarn and its price',d.extra_txt,''],['Cost of yarn dyeing per kg',d.dye_rate,'']].filter(x=>x[1]&&x[1]!='0').map(x=>`<li>${x[0]} :- ${esc(x[1])} ${x[2]}</li>`).join('');
+const m=(l,v)=>v?`<div><b style="display:inline-block;width:110px">${l}</b>:- ${esc(v)}</div>`:'';
+return`<div class="inv" style="padding:14px 20px"><div style="text-align:center"><h2>${esc(S.co.name||'PRIYOTEX EXIMP INDIA')}</h2><b><i>-: DETERMINING COST OF PREPARING SAREE PRODUCTION :-</i></b></div><div style="margin-top:10px;overflow:hidden;font-size:11.5px;line-height:1.5">${d.photo?`<img class="ph" src="${d.photo}">`:''}${m('Date',d.date)}${m('Weavers Name',d.weaver)}${m('Address',d.address)}${m('Design No.',d.design)}${m('Fabric Details',d.fabric)}</div>
+<div style="margin:8px 0 3px"><b><u><i>Details of order Fabric :-</i></u></b></div><ul style="padding-left:16px;line-height:1.45">${sp}</ul><div style="text-align:center;font-weight:bold;margin:8px 0 5px">-: PRICE CALCULATION :-</div>
+<table class="t"><tr><th style="width:9%">Serial Number</th><th>Subject</th><th style="width:20%">Price (₹)</th></tr>${tr}<tr class="hl" style="font-size:12px"><td class="c">★</td><td>Price Per Saree (Total Price)</td><td class="c">${inr(final)}</td></tr></table>
+<div style="margin-top:14px;font-weight:bold"><u>Signature of Company Representative :-</u><div style="margin-top:3px">Date :- ${esc(d.date)}</div></div></div>`};
+const getCost=()=>{const d={};CF.forEach(([k])=>d[k]=$('c_'+k).value.trim());d.photo=costImg;return d};
+const costRefresh=()=>{if($('csheet'))$('csheet').innerHTML=costHtml(getCost())};
+
+/* ---------- Pages ---------- */
+const P={},R={},A={};
+const NAV=[['dash','🏠','ড্যাশবোর্ড'],['bill','🧾','নতুন বিল'],['bills','📚','বিল তালিকা'],['stock','📦','স্টক'],['cust','👥','কাস্টমার'],['cost','🧵','কস্টিং']];
+const sg=b=>b.type=='RETURN'?-b.grand:b.grand;
+P.dash=()=>`<h2>ড্যাশবোর্ড</h2><div id="dd"></div>`;
+R.dash=()=>{const bs=Object.values(S.bills).sort((a,b)=>b.at-a.at),t=today(),m=t.slice(0,7);let td=0,mo=0,due=0;bs.forEach(b=>{if(b.dt==t)td+=sg(b);if(b.dt.startsWith(m))mo+=sg(b);if(b.type!='RETURN')due+=b.bal||0});
+const low=Object.values(S.stock).filter(s=>s.pcs<=(s.low??5));
+$('dd').innerHTML=`<div class="card stats"><div><span>আজকের বিক্রি</span><b>₹${inr(td)}</b></div><div><span>এই মাসের বিক্রি</span><b>₹${inr(mo)}</b></div><div><span>মোট বাকি</span><b>₹${inr(due)}</b></div><div><span>কম স্টক</span><b class="${low.length?'low':''}">${low.length} টি</b></div></div>
+<div class="card"><h3>সাম্প্রতিক বিল</h3><div class="tw"><table><tr><th>নং</th><th>তারিখ</th><th>কাস্টমার</th><th>মোট</th></tr>${bs.slice(0,6).map(b=>`<tr><td>${b.no}</td><td>${fd(b.dt)}</td><td>${esc(b.name)}</td><td>₹${inr(sg(b))}</td></tr>`).join('')||'<tr><td colspan="4" class="mut">এখনো কোনো বিল নেই। "নতুন বিল" থেকে শুরু করুন।</td></tr>'}</table></div></div>
+<div class="card"><h3>কম স্টকের শাড়ি</h3><div class="tw"><table><tr><th>কোড</th><th>রং</th><th>বাকি পিস</th></tr>${low.map(s=>`<tr><td>${esc(s.code)} ${esc(s.name)}</td><td>${esc(s.color)}</td><td class="low">${s.pcs}</td></tr>`).join('')||'<tr><td colspan="3" class="mut">সব স্টক ঠিক আছে।</td></tr>'}</table></div></div>`};
+
+/* Bill */
+P.bill=()=>`<div id="bill"><div class="card"><h2>নতুন বিল</h2><div class="grid"><div><label>বিলের ধরন</label><select id="b_type"><option value="SALES">বিক্রয় বিল (Proforma)</option><option value="RETURN">রিটার্ন বিল / ক্রেডিট নোট</option></select></div><div><label>তারিখ</label><input type="date" id="b_dt" value="${today()}"></div><div><label>কাস্টমারের নাম</label><input id="b_name" list="custl" autocomplete="off"><datalist id="custl"></datalist></div><div><label>মোবাইল</label><input id="b_phone" type="tel"></div><div><label>GSTIN</label><input id="b_gstin"></div><div><label>Place of Supply</label><input id="b_pos" value="West Bengal (19)"></div><div class="full"><label>ঠিকানা</label><input id="b_addr"></div><div class="full" id="b_rr" hidden><label>রিটার্নের কারণ</label><input id="b_reason"></div></div></div>
+<div class="card"><h3>আইটেম</h3><div id="items"></div><button class="g" data-a="addrow">+ আইটেম যোগ করুন</button></div>
+<div class="card"><div class="grid"><div><label>Freight ও Insurance (₹)</label><input id="b_fr" type="number" inputmode="decimal" min="0"></div><div><label>IGST %</label><input id="b_tax" type="number" inputmode="decimal" min="0" value="0"></div><div><label>পেমেন্ট মোড</label><select id="b_mode"><option value="">—</option><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Cheque</option></select></div><div><label>জমা (₹)</label><input id="b_paid" type="number" inputmode="decimal" min="0"></div></div><div class="tot" id="tot"></div><div class="bar"><button data-a="savebill">সেভ করুন ও বিল দেখুন</button><button class="g" data-a="newbill">ফর্ম খালি করুন</button></div></div></div>`;
+R.bill=()=>{fillK();$('custl').innerHTML=Object.values(S.customers).map(c=>`<option value="${esc(c.name)}">`).join('')};
+const fillK=()=>document.querySelectorAll('#items .k').forEach(s=>{const v=s.value;s.innerHTML='<option value="">— হাতে লিখব —</option>'+Object.entries(S.stock).sort().map(([k,x])=>`<option value="${esc(k)}">${esc(x.code)} · ${esc(x.color)} (${x.pcs} পিস)</option>`).join('');s.value=v});
+A.addrow=()=>{const d=document.createElement('div');d.className='it';d.innerHTML='<div class="w2"><label>স্টক থেকে বাছুন</label><select class="k"></select></div><div class="w2"><label>বিবরণ</label><input class="d"></div><div><label>HSN</label><input class="h"></div><div><label>রং</label><input class="c"></div><div><label>পিস</label><input class="p" type="number" min="0" inputmode="decimal"></div><div><label>দর (₹)</label><input class="rt" type="number" min="0" inputmode="decimal"></div><div class="amt">₹0.00</div><button class="bad sm" data-a="delrow">✕</button>';$('items').append(d);fillK()};
+A.delrow=(i,el)=>{if(document.querySelectorAll('#items .it').length>1){el.closest('.it').remove();tots()}};
+const tots=()=>{let sub=0;document.querySelectorAll('#items .it').forEach(e=>{const a=(+e.querySelector('.p').value||0)*(+e.querySelector('.rt').value||0);sub+=a;e.querySelector('.amt').textContent='₹'+inr(a)});const fr=+$('b_fr').value||0,tx=(sub+fr)*(+$('b_tax').value||0)/100,grand=Math.round(sub+fr+tx),paid=+$('b_paid').value||0;$('tot').innerHTML=`<div><span>আইটেম মোট</span><span>₹${inr(sub)}</span></div><div><span>Freight</span><span>₹${inr(fr)}</span></div><div><span>IGST</span><span>₹${inr(tx)}</span></div><div class="gt"><span>সর্বমোট</span><span>₹${inr(grand)}</span></div>${paid>0?`<div><span>বাকি</span><span>₹${inr(grand-paid)}</span></div>`:''}`;return{sub,fr,tx,grand,paid}};
+const getBill=()=>{const t=tots(),its=[...document.querySelectorAll('#items .it')].map(e=>({key:e.querySelector('.k').value,desc:e.querySelector('.d').value.trim(),hsn:e.querySelector('.h').value.trim(),color:e.querySelector('.c').value.trim(),pcs:+e.querySelector('.p').value||0,rate:+e.querySelector('.rt').value||0})).filter(i=>i.desc&&i.pcs>0);
+return{type:$('b_type').value,dt:$('b_dt').value,name:$('b_name').value.trim(),phone:$('b_phone').value.trim(),gstin:$('b_gstin').value.trim(),pos:$('b_pos').value.trim(),addr:$('b_addr').value.trim(),reason:$('b_reason').value.trim(),items:its,pcs:its.reduce((a,i)=>a+i.pcs,0),sub:t.sub,fr:t.fr,taxRate:+$('b_tax').value||0,tax:t.tx,grand:t.grand,paid:t.paid,bal:t.paid>0?t.grand-t.paid:0,mode:$('b_mode').value,by:S.me.name,at:Date.now()}};
+async function saveBill(b){const need={};b.items.forEach(i=>i.key&&(need[i.key]=(need[i.key]||0)+i.pcs));
+await runTransaction(db,async t=>{const cr=doc(db,'meta','counter'),cs=await t.get(cr),ks=Object.keys(need),ss=await Promise.all(ks.map(k=>t.get(doc(db,'stock',k)))),no=cs.exists()?cs.data().next:101;
+ks.forEach((k,j)=>{const s=ss[j];if(!s.exists())return;const n=s.data().pcs+(b.type=='RETURN'?need[k]:-need[k]);if(n<0)throw new Error(s.data().name+' ('+s.data().code+') — স্টকে মাত্র '+s.data().pcs+' পিস আছে');t.update(s.ref,{pcs:n})});
+t.set(cr,{next:no+1});b.no=String(no);t.set(doc(db,'bills',b.no),b)})}
+A.savebill=async()=>{const b=getBill();if(!b.name)return toast('কাস্টমারের নাম দিন',1);if(!b.items.length)return toast('অন্তত একটি আইটেমের বিবরণ ও পিস দিন',1);busy(1);try{await saveBill(b);setDoc(doc(db,'customers',slug(b.name)),{name:b.name,phone:b.phone,gstin:b.gstin,pos:b.pos,addr:b.addr},{merge:true});busy(0);toast('বিল '+b.no+' সেভ হয়েছে');go('bill');showDoc(billHtml(b),(b.type=='RETURN'?'Return_':'Invoice_')+b.no)}catch(e){busy(0);toast(e.message,1)}};
+A.newbill=()=>go('bill');
+
+/* Bills list */
+P.bills=()=>`<div class="card"><h2>বিল তালিকা</h2><input id="q" placeholder="নাম বা বিল নম্বর খুঁজুন"><div class="tw" id="bl" style="margin-top:10px"></div></div>`;
+R.bills=()=>{const f=q();$('bl').innerHTML='<table><tr><th>নং</th><th>তারিখ</th><th>কাস্টমার</th><th>পিস</th><th>মোট</th><th>ধরন</th><th></th></tr>'+Object.values(S.bills).filter(b=>!f||(b.name+b.no).toLowerCase().includes(f)).sort((a,b)=>b.at-a.at).map(b=>`<tr><td>${b.no}</td><td>${fd(b.dt)}</td><td>${esc(b.name)}</td><td>${b.pcs}</td><td>₹${inr(b.grand)}</td><td><span class="pill ${b.type=='RETURN'?'rn':''}">${b.type=='RETURN'?'রিটার্ন':'বিক্রয়'}</span></td><td><button class="sm g" data-a="viewbill" data-i="${b.no}">দেখুন</button> <button class="sm w" data-a="sharebill" data-i="${b.no}">শেয়ার</button>${adm()?` <button class="sm bad" data-a="delbill" data-i="${b.no}">মুছুন</button>`:''}</td></tr>`).join('')+'</table>'};
+const bn=b=>(b.type=='RETURN'?'Return_':'Invoice_')+b.no;
+A.viewbill=i=>showDoc(billHtml(S.bills[i]),bn(S.bills[i]));A.sharebill=i=>share(billHtml(S.bills[i]),bn(S.bills[i]));
+A.delbill=async n=>{if(!confirm('বিল '+n+' মুছবেন? স্টক আগের অবস্থায় ফিরে যাবে।'))return;const b=S.bills[n],need={};b.items.forEach(i=>i.key&&(need[i.key]=(need[i.key]||0)+i.pcs));try{await runTransaction(db,async t=>{const ks=Object.keys(need),ss=await Promise.all(ks.map(k=>t.get(doc(db,'stock',k))));ks.forEach((k,j)=>{if(ss[j].exists())t.update(ss[j].ref,{pcs:ss[j].data().pcs+(b.type=='RETURN'?-need[k]:need[k])})});t.delete(doc(db,'bills',n))});toast('বিল মুছে গেছে')}catch(e){toast(e.message,1)}};
+
+/* Stock */
+P.stock=()=>`<div class="card"><h2>স্টক</h2><div class="grid"><div><label>শাড়ির কোড / ডিজাইন নং</label><input id="s_code"></div><div><label>নাম / বিবরণ</label><input id="s_name"></div><div><label>রং</label><input id="s_color"></div><div><label>পিস</label><input id="s_pcs" type="number" inputmode="numeric"></div><div><label>বিক্রয় দর (₹)</label><input id="s_rate" type="number" inputmode="decimal"></div><div><label>HSN</label><input id="s_hsn"></div><div><label>কম স্টকের সীমা</label><input id="s_low" type="number" value="5"></div><div><label>ছবি (অটো ছোট হবে)</label><input id="s_photo" type="file" accept="image/*"></div><div class="full"><label style="display:flex;gap:8px;align-items:center;font-size:14px"><input id="s_set" type="checkbox" style="width:auto"> পিস সংখ্যাটি মোট স্টক হিসেবে বসান (সংশোধনের জন্য)। না চাপলে আগের স্টকের সাথে যোগ হবে।</label></div></div><div class="bar"><button data-a="savestock">স্টক সেভ করুন</button><button class="g" data-a="newstock">খালি করুন</button></div></div><div class="card"><input id="q" placeholder="কোড, নাম বা রং খুঁজুন"><div class="tw" id="sl" style="margin-top:10px"></div></div>`;
+R.stock=()=>{const f=q();$('sl').innerHTML='<table><tr><th></th><th>কোড</th><th>নাম</th><th>রং</th><th>পিস</th><th>দর</th><th></th></tr>'+Object.entries(S.stock).filter(([k,s])=>!f||(s.code+s.name+s.color).toLowerCase().includes(f)).sort().map(([k,s])=>`<tr><td>${s.img?`<img class="th" src="${s.img}">`:''}</td><td>${esc(s.code)}</td><td>${esc(s.name)}</td><td>${esc(s.color)}</td><td class="${s.pcs<=(s.low??5)?'low':''}">${s.pcs}</td><td>₹${inr(s.rate)}</td><td><button class="sm g" data-a="editstock" data-i="${esc(k)}">এডিট</button>${adm()?` <button class="sm bad" data-a="delstock" data-i="${esc(k)}">মুছুন</button>`:''}</td></tr>`).join('')+'</table>'};
+A.savestock=async()=>{const code=$('s_code').value.trim(),name=$('s_name').value.trim();if(!code||!name)return toast('কোড ও নাম দিন',1);const color=$('s_color').value.trim()||'NA',k=sk(code,color),add=+$('s_pcs').value||0,set=$('s_set').checked;try{await runTransaction(db,async t=>{const r=doc(db,'stock',k),s=await t.get(r),o=s.exists()?s.data():{};t.set(r,{code:code.toUpperCase(),name,color:color.toUpperCase(),pcs:set?add:(+o.pcs||0)+add,rate:+$('s_rate').value||0,hsn:$('s_hsn').value.trim(),low:+$('s_low').value||5,img:stockImg||o.img||''})});toast('স্টক সেভ হয়েছে');go('stock')}catch(e){toast(e.message,1)}};
+A.newstock=()=>go('stock');
+A.editstock=k=>{const s=S.stock[k];$('s_code').value=s.code;$('s_name').value=s.name;$('s_color').value=s.color;$('s_pcs').value=s.pcs;$('s_rate').value=s.rate;$('s_hsn').value=s.hsn||'';$('s_low').value=s.low??5;$('s_set').checked=true;stockImg='';scrollTo({top:0,behavior:'smooth'})};
+A.delstock=k=>confirm('এই স্টক আইটেম মুছবেন?')&&deleteDoc(doc(db,'stock',k));
+
+/* Customers */
+P.cust=()=>`<div class="card"><h2>কাস্টমার</h2><div class="grid"><div><label>নাম</label><input id="cu_name"></div><div><label>মোবাইল</label><input id="cu_phone" type="tel"></div><div><label>GSTIN</label><input id="cu_gstin"></div><div><label>Place of Supply</label><input id="cu_pos" value="West Bengal (19)"></div><div class="full"><label>ঠিকানা</label><input id="cu_addr"></div></div><div class="bar"><button data-a="savecust">সেভ করুন</button></div></div><div class="card"><input id="q" placeholder="নাম বা মোবাইল খুঁজুন"><div class="tw" id="cl" style="margin-top:10px"></div></div>`;
+R.cust=()=>{const f=q();$('cl').innerHTML='<table><tr><th>নাম</th><th>মোবাইল</th><th>GSTIN</th><th>ঠিকানা</th><th></th></tr>'+Object.entries(S.customers).filter(([k,c])=>!f||(c.name+c.phone).toLowerCase().includes(f)).sort().map(([k,c])=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${esc(c.gstin)}</td><td>${esc(c.addr)}</td><td><button class="sm g" data-a="editcust" data-i="${esc(k)}">এডিট</button>${adm()?` <button class="sm bad" data-a="delcust" data-i="${esc(k)}">মুছুন</button>`:''}</td></tr>`).join('')+'</table>'};
+A.savecust=async()=>{const n=$('cu_name').value.trim();if(!n)return toast('নাম দিন',1);try{await setDoc(doc(db,'customers',slug(n)),{name:n,phone:$('cu_phone').value.trim(),gstin:$('cu_gstin').value.trim(),pos:$('cu_pos').value.trim(),addr:$('cu_addr').value.trim()});toast('কাস্টমার সেভ হয়েছে');go('cust')}catch(e){toast(e.message,1)}};
+A.editcust=k=>{const c=S.customers[k];$('cu_name').value=c.name;$('cu_phone').value=c.phone||'';$('cu_gstin').value=c.gstin||'';$('cu_pos').value=c.pos||'';$('cu_addr').value=c.addr||'';scrollTo({top:0,behavior:'smooth'})};
+A.delcust=k=>confirm('এই কাস্টমার মুছবেন?')&&deleteDoc(doc(db,'customers',k));
+
+/* Costing */
+P.cost=()=>{const D=CD0();return`<div class="card"><h2>শাড়ির কস্টিং</h2><div class="grid" id="cform">${CF.map(([k,l,t,f])=>`<div${f?' class="full"':''}><label>${l}</label><input id="c_${k}" ${t=='text'?'':'type="number" step="any" inputmode="decimal"'} value="${esc(D[k]??'')}"></div>`).join('')}<div class="full"><label>শাড়ির ছবি (অটো ছোট হবে)</label><input id="c_photo" type="file" accept="image/*"></div></div><div class="bar"><button data-a="savecost">সেভ করুন</button><button class="w" data-a="sharecost">PDF শেয়ার</button><button class="g" data-a="newcost">নতুন ফর্ম</button></div></div><div class="card tw"><div id="csheet" style="min-width:560px"></div></div><div class="card"><h3>সংরক্ষিত কস্টিং</h3><div class="tw" id="clist"></div></div>`};
+R.cost=()=>{$('clist').innerHTML='<table><tr><th>ডিজাইন</th><th>বিবরণ</th><th>তারিখ</th><th>মোট দর</th><th></th></tr>'+Object.entries(S.costings).sort((a,b)=>b[1].at-a[1].at).map(([k,d])=>`<tr><td>${esc(d.design)}</td><td>${esc(d.fabric)}</td><td>${esc(d.date)}</td><td><b>₹${inr(d.total)}</b></td><td><button class="sm g" data-a="loadcost" data-i="${esc(k)}">খুলুন</button> <button class="sm w" data-a="sharesaved" data-i="${esc(k)}">শেয়ার</button>${adm()?` <button class="sm bad" data-a="delcost" data-i="${esc(k)}">মুছুন</button>`:''}</td></tr>`).join('')+'</table>'};
+A.savecost=async()=>{const d=getCost();if(!d.design)return toast('ডিজাইন নম্বর দিন',1);d.total=cc(d).final;d.at=Date.now();d.by=S.me.name;try{await setDoc(doc(db,'costings',slug(d.design)),d);toast('কস্টিং সেভ হয়েছে')}catch(e){toast(e.message,1)}};
+A.sharecost=()=>{const d=getCost();share(costHtml(d),'Costing_'+(d.design||'Sheet'))};A.newcost=()=>{costImg='';go('cost')};
+A.loadcost=k=>{const d=S.costings[k];CF.forEach(([f])=>$('c_'+f).value=d[f]??'');costImg=d.photo||'';costRefresh();scrollTo({top:0,behavior:'smooth'})};
+A.sharesaved=k=>share(costHtml(S.costings[k]),'Costing_'+S.costings[k].design);
+A.delcost=k=>confirm('এই কস্টিং মুছবেন?')&&deleteDoc(doc(db,'costings',k));
+
+/* Settings (admin) */
+P.users=()=>{const c=S.co;return`<div class="card"><h2>কোম্পানির তথ্য (বিলে ছাপা হবে)</h2><div class="grid"><div><label>কোম্পানির নাম</label><input id="co_name" value="${esc(c.name)}"></div><div><label>GSTIN</label><input id="co_gstin" value="${esc(c.gstin)}"></div><div class="full"><label>ঠিকানা</label><input id="co_addr" value="${esc(c.addr)}"></div><div class="full"><label>ব্যাংকের তথ্য</label><input id="co_bank" value="${esc(c.bank)}"></div><div class="full"><label>যোগাযোগ (মোবাইল / ইমেইল)</label><input id="co_contact" value="${esc(c.contact)}"></div></div><div class="bar"><button data-a="saveco">সেভ করুন</button></div></div>
+<div class="card"><h2>নতুন ইউজার</h2><div class="grid"><div><label>নাম</label><input id="u_name"></div><div><label>ইমেইল / আইডি</label><input id="u_mail" type="email"></div><div><label>পাসওয়ার্ড (৬+ অক্ষর)</label><input id="u_pass"></div><div><label>ভূমিকা</label><select id="u_role"><option value="staff">স্টাফ</option><option value="admin">অ্যাডমিন</option></select></div></div><div class="bar"><button data-a="adduser">আইডি তৈরি করুন</button></div></div><div class="card"><h3>সবার তালিকা</h3><div class="tw" id="ul"></div></div>`};
+R.users=()=>{$('ul').innerHTML='<table><tr><th>নাম</th><th>ইমেইল</th><th>ভূমিকা</th><th></th></tr>'+Object.entries(S.users).map(([k,u])=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td><span class="pill">${u.role=='admin'?'অ্যাডমিন':'স্টাফ'}</span></td><td>${k==S.me.uid?'':`<button class="sm g" data-a="role" data-i="${k}">ভূমিকা বদলান</button> <button class="sm bad" data-a="deluser" data-i="${k}">বন্ধ করুন</button>`}</td></tr>`).join('')+'</table>'};
+A.saveco=async()=>{try{await setDoc(doc(db,'meta','company'),{name:$('co_name').value.trim(),gstin:$('co_gstin').value.trim(),addr:$('co_addr').value.trim(),bank:$('co_bank').value.trim(),contact:$('co_contact').value.trim()});toast('সেভ হয়েছে')}catch(e){toast(e.message,1)}};
+A.adduser=async()=>{const n=$('u_name').value.trim(),e=$('u_mail').value.trim(),p=$('u_pass').value;if(!n||!e||p.length<6)return toast('নাম, ইমেইল ও ৬+ অক্ষরের পাসওয়ার্ড দিন',1);busy(1);try{const sa=getAuth(initializeApp(CFG,'s'+Date.now())),c=await createUserWithEmailAndPassword(sa,e,p);await signOut(sa);await setDoc(doc(db,'users',c.user.uid),{name:n,email:e,role:$('u_role').value});toast('আইডি তৈরি হয়েছে');go('users')}catch(x){toast(x.code=='auth/email-already-in-use'?'এই ইমেইল আগেই আছে':x.message,1)}busy(0)};
+A.role=k=>setDoc(doc(db,'users',k),{...S.users[k],role:S.users[k].role=='admin'?'staff':'admin'});
+A.deluser=k=>confirm('এই ইউজারের প্রবেশ বন্ধ করবেন?')&&deleteDoc(doc(db,'users',k));
+
+/* ---------- Core ---------- */
+const go=p=>{cur=p;$('main').innerHTML=P[p]();R[p]?.();document.querySelectorAll('#nav a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p==p));scrollTo(0,0);if(p=='bill'){A.addrow();tots()}if(p=='cost')costRefresh()};
+A.logout=()=>signOut(auth);A.mclose=()=>$('modal').hidden=true;A.mshare=()=>share($('mb').innerHTML,$('modal').dataset.n);A.mprint=()=>window.print();
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]'),p=e.target.closest('[data-p]');if(a)A[a.dataset.a]?.(a.dataset.i,a);else if(p)go(p.dataset.p)});
+document.addEventListener('input',e=>{const t=e.target;if(t.closest('#bill')){if(t.id=='b_name'){const c=S.customers[slug(t.value)];if(c){$('b_phone').value=c.phone||'';$('b_gstin').value=c.gstin||'';$('b_pos').value=c.pos||'';$('b_addr').value=c.addr||''}}tots()}else if(t.closest('#cform'))costRefresh();else if(t.id=='q')R[cur]()});
+document.addEventListener('change',async e=>{const t=e.target;if(t.classList.contains('k')){const s=S.stock[t.value],r=t.closest('.it');if(s){r.querySelector('.d').value=s.name;r.querySelector('.h').value=s.hsn||'';r.querySelector('.c').value=s.color;r.querySelector('.rt').value=s.rate||''}tots()}
+else if(t.id=='b_type')$('b_rr').hidden=t.value!='RETURN';else if(t.id=='s_photo')stockImg=t.files[0]?await shrink(t.files[0]):'';else if(t.id=='c_photo'){costImg=t.files[0]?await shrink(t.files[0]):'';costRefresh()}});
+function listen(){if(listening)return;listening=true;for(const k of['stock','customers','bills','costings','users'])onSnapshot(collection(db,k),sn=>{S[k]={};sn.forEach(d=>S[k][d.id]={...d.data(),id:d.id});R[cur]?.()},()=>{});onSnapshot(doc(db,'meta','company'),d=>{S.co=d.data()||{}},()=>{})}
+function start(){$('login').hidden=true;$('app').hidden=false;$('nav').innerHTML='<h1>PriyoTex</h1>'+NAV.concat(adm()?[['users','⚙️','সেটিংস']]:[]).map(n=>`<a data-p="${n[0]}"><b>${n[1]}</b><span>${n[2]}</span></a>`).join('')+`<div class="me">${esc(S.me.name)} · ${adm()?'অ্যাডমিন':'স্টাফ'}</div><a data-a="logout"><b>🚪</b><span>বের হন</span></a>`;listen();go('dash')}
+$('lf').onsubmit=async e=>{e.preventDefault();$('lerr').textContent='';try{await signInWithEmailAndPassword(auth,$('le').value.trim(),$('lp').value)}catch(x){$('lerr').textContent='ইমেইল বা পাসওয়ার্ড ঠিক নয়'}};
+onAuthStateChanged(auth,async u=>{if(!u){S.me=null;$('app').hidden=true;$('login').hidden=false;return}
+let d=await getDoc(doc(db,'users',u.uid));
+if(!d.exists()){try{await setDoc(doc(db,'users',u.uid),{name:(u.email||'admin').split('@')[0],email:u.email,role:'admin'});await setDoc(doc(db,'meta','setup'),{by:u.uid});d=await getDoc(doc(db,'users',u.uid))}catch(e){await signOut(auth);$('lerr').textContent='এই আইডি এখনো অ্যাডমিন অনুমোদন করেননি।';return}}
+S.me={uid:u.uid,...d.data()};start()});
+</script></body></html>
